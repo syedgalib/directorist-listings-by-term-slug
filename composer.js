@@ -357,11 +357,10 @@ class Component extends DCLogic {
     const hasPath = !!(appLoc || appCat);
     const mkDirs = (spot) => metas.map((m) => {
       const on = m.key === (spot === 'top' ? appDir : dir);
-      let desc = m.desc;
+      const desc = m.desc;
       let pick;
       if (spot === 'top') {
-        if (on && hasPath) desc = 'Go to all ' + m.name.toLowerCase() + ' listings';
-        pick = on ? (hasPath ? nav(m.key, '', '') : () => this.setState({ dirOpen: '' })) : nav(m.key, appLoc, '');
+        pick = () => this.setState(on ? { dirOpen: '' } : { appDir: m.key, dir: m.key, appCat: '', catKey: '', catQ: '', dirOpen: '' });
       } else {
         pick = () => this.setState(on ? { dirOpen: '' } : { dir: m.key, catKey: '', catQ: '', dirOpen: '' });
       }
